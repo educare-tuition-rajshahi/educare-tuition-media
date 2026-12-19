@@ -130,6 +130,29 @@
     window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message), "_blank");
     document.getElementById("msg").textContent = "আপনার আবেদন বার্তা WhatsApp-এ খোলার জন্য প্রস্তুত। পাঠানোর আগে তথ্য যাচাই করুন।";
   });
+  // Google Sheets-এ আবেদন পাঠানো
+  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyhE0Nu9wFlZ9ENUGL2KFh9ZiOq_BRcGx4tYkvAvTrdinijW0lUkCd6hg-Z2AAVm5Tw/exec";
+  document.getElementById("year").textContent = new Date().getFullYear();
+  document.getElementById("leadForm").addEventListener("submit", function(e) {
+  const data = {
+    type: document.getElementById("type").value,
+    name: document.getElementById("person").value.trim(),
+    phone: document.getElementById("phone").value.trim(),
+    qualification: document.getElementById("class").value.trim(),
+    subject: document.getElementById("subject").value.trim(),
+    area: document.getElementById("area").value.trim(),
+    details: document.getElementById("details").value.trim()
+  };
+
+  fetch(GOOGLE_SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: {
+      "Content-Type": "text/plain;charset=utf-8"
+    },
+    body: JSON.stringify(data)
+  });
+});
 </script>
 </body>
 </html>
